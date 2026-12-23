@@ -185,10 +185,33 @@
     { name: 'Bunsen burner', desc: 'Heats samples. Turning the air hole changes the flame from yellow to blue.', svg: '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 26 Q33 16 40 6 Q40 15 44 18 Q46 11 46 4 Q53 15 46 26 Z" fill="#ff9a3c"/><path d="M40 24 Q37 18 40 13 Q41 18 43 19 Q42 22 40 24 Z" fill="#ffd27a"/><rect x="36" y="28" width="8" height="38" fill="#9aa0a8"/><rect x="34" y="44" width="12" height="4" fill="#6b7079"/><rect x="22" y="66" width="36" height="6" rx="2" fill="#7a7f88"/></svg>' },
     { name: 'Burette', desc: 'Delivers a measured amount of liquid, drop by drop, during a titration.', svg: '<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="36" y="10" width="8" height="52" rx="2" fill="rgba(200,235,255,.5)" stroke="#3b7fb0" stroke-width="2"/><rect x="37" y="30" width="6" height="31" fill="#7bc4ee"/><path d="M40 62 V70" stroke="#3b7fb0" stroke-width="2"/><circle cx="40" cy="74" r="2" fill="#7bc4ee"/><path d="M33 20 H37 M33 30 H37 M33 40 H37 M33 50 H37" stroke="#3b7fb0" stroke-width="1.2"/></svg>' }
   ];
+  const POLY = [
+    ['NH<sub>4</sub><sup>+</sup>', 'ammonium'], ['OH<sup>−</sup>', 'hydroxide'], ['NO<sub>3</sub><sup>−</sup>', 'nitrate'], ['NO<sub>2</sub><sup>−</sup>', 'nitrite'],
+    ['SO<sub>4</sub><sup>2−</sup>', 'sulfate'], ['SO<sub>3</sub><sup>2−</sup>', 'sulfite'], ['PO<sub>4</sub><sup>3−</sup>', 'phosphate'], ['HPO<sub>4</sub><sup>2−</sup>', 'hydrogen phosphate'],
+    ['H<sub>2</sub>PO<sub>4</sub><sup>−</sup>', 'dihydrogen phosphate'], ['CO<sub>3</sub><sup>2−</sup>', 'carbonate'], ['HCO<sub>3</sub><sup>−</sup>', 'hydrogen carbonate (bicarbonate)'], ['C<sub>2</sub>H<sub>3</sub>O<sub>2</sub><sup>−</sup>', 'acetate'],
+    ['MnO<sub>4</sub><sup>−</sup>', 'permanganate'], ['CrO<sub>4</sub><sup>2−</sup>', 'chromate'], ['Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>', 'dichromate'], ['CN<sup>−</sup>', 'cyanide'],
+    ['O<sub>2</sub><sup>2−</sup>', 'peroxide'], ['S<sub>2</sub>O<sub>3</sub><sup>2−</sup>', 'thiosulfate'], ['ClO<sub>4</sub><sup>−</sup>', 'perchlorate'], ['ClO<sub>3</sub><sup>−</sup>', 'chlorate'],
+    ['ClO<sub>2</sub><sup>−</sup>', 'chlorite'], ['ClO<sup>−</sup>', 'hypochlorite']
+  ];
+  function polyatomic() {
+    let deck = POLY.slice(), i = 0, flip = false;
+    const draw = () => {
+      const [f, n] = deck[i];
+      main.innerHTML = `<div class="wrap page"><p class="crumb"><a href="#topics">Practice</a> / Polyatomic ions</p><h1>Polyatomic ion flashcards</h1><p>Click the card to flip it. One side has the formula and charge, and the other side has the name.</p>
+        <button class="flash${flip ? ' back' : ''}" id="flash" aria-label="Flip card">${flip ? `<span>${n}</span>` : `<span>${f}</span>`}</button>
+        <div class="fnav"><button id="fprev" class="btn2">← Previous</button><span>${i + 1} of ${deck.length}</span><button id="fnext" class="btn2">Next →</button></div>
+        <p class="fshuf"><button id="fshuf" class="link">Shuffle the cards</button></p></div>`;
+      $('#flash').onclick = () => { flip = !flip; draw(); };
+      $('#fprev').onclick = () => { i = (i - 1 + deck.length) % deck.length; flip = false; draw(); };
+      $('#fnext').onclick = () => { i = (i + 1) % deck.length; flip = false; draw(); };
+      $('#fshuf').onclick = () => { deck = deck.slice().sort(() => Math.random() - 0.5); i = 0; flip = false; draw(); };
+    };
+    draw();
+  }
   function welcome() {
     const tools = LABS.map(t => `<li class="lab"><div class="lab-pic">${t.svg}</div><b>${t.name}</b><span>${t.desc}</span></li>`).join('');
     const news = (window.NEWS || []).map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b></a><span class="when">${esc(n.when)} · ${esc(n.source)}</span><p>${esc(n.summary)}</p></li>`).join('');
-    main.innerHTML = `<div class="welcome wrap"><div class="wbox"><h1>Welcome to Mr. Kelley’s Chemistry class</h1><p>Practice the math we use all year. Get hints and worked steps when you need them, and find assignments and study guides here too.</p><a class="btn" href="#topics">Click here to start practicing</a></div></div>
+    main.innerHTML = `<div class="welcome wrap"><div class="wbox"><h1>Welcome to Mr. Kelley’s Chemistry class</h1><p>Practice the math we use all year. Get hints and worked steps when you need them, and find assignments and study guides here too.</p><a class="btn" href="#topics">Click here to start practicing</a><p class="study-link"><a href="#polyatomic">Study tool: polyatomic ion flashcards →</a></p></div></div>
       <div class="wrap two"><section><h2>Common lab tools</h2><ul class="labs">${tools}</ul></section><section><h2>Chemistry in the news</h2><ul class="news">${news}</ul><p class="when">Updated by hand, December 22, 2026.</p></section></div>`;
   }
   function go(e) {
@@ -201,6 +224,7 @@
     else if ((m = h.match(/^review-(\d+)$/)) && REVIEWS[+m[1]]) { reviewPage(+m[1]); title = REVIEWS[+m[1]].title; }
     else if (h === 'parents') { main.innerHTML = `<div class="wrap page"><h1>For parents</h1><p>This site has no student logins and collects no student information. Students practice here, and their progress is saved only in the browser on their own device.</p><p>Please send questions about the site or your student's work to the school office.</p></div>`; title = 'For parents'; }
     else if (h === 'reference') { reference(); title = 'Reference'; }
+    else if (h === 'polyatomic') polyatomic();
     else if (h === 'topics') home();
     else welcome();
     document.title = (title ? title + ' | ' : '') + SETTINGS.siteName;

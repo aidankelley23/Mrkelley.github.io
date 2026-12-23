@@ -157,3 +157,14 @@ footer .atoms{width:100%;color:#f6e6e9;opacity:.8}
 .news p{margin:4px 0 0;font-size:15px;color:var(--ink);line-height:1.5}
 .news .when{display:block;font-size:13px;color:var(--soft);margin-top:2px}
 .welcome + .two{padding-block:20px 56px}
+
+/* polyatomic ion flashcards */
+.study-link{margin:22px 0 0}.study-link a{color:var(--maroon);font-weight:700;font-size:17px}
+.flash{display:flex;align-items:center;justify-content:center;width:100%;max-width:440px;height:200px;margin:24px auto;border:2px solid var(--maroon);border-radius:8px;background:#fff;color:var(--maroon);font-size:44px;font-weight:700;cursor:pointer;font-family:inherit;padding:12px;text-align:center}
+.flash.back{background:var(--maroon);color:#fff;font-size:30px}
+.flash:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.fnav{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap}
+.btn2{background:var(--maroon);color:#fff;border:0;border-radius:4px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn2:hover{background:#5a0d1d}
+.fshuf{text-align:center;margin-top:18px}
+.fshuf .link{color:var(--maroon)}
