@@ -16,10 +16,10 @@ nav a{color:#fff;text-decoration:none;padding:10px;min-height:44px;font-weight:6
 main:focus-visible{outline:0}
 @media(max-width:480px){nav{margin-inline:-7px}nav a{font-size:15px;padding:10px 7px}}
 /* home */
-.hero{background:var(--maroon);color:#fff;padding-block:28px 36px}
+.hero{background:var(--maroon);color:#fff;padding-block:44px 52px}
 .note{background:#fff;color:#4a1a24;padding:12px 16px;border-radius:4px;margin-bottom:20px;font-weight:600}
 .intro{display:grid;gap:12px;align-content:start;margin-bottom:24px}.intro p{color:#f6e6e9;max-width:44ch}.intro b{color:#fff}
-.unit{margin-bottom:22px}.unit h2{font-size:16px;font-weight:600;margin-bottom:6px;line-height:1.25}.unit h2 span{display:block;font-size:14px;font-weight:400;color:#f0d5db}
+.unit{margin-bottom:28px}.unit h2{font-size:16px;font-weight:600;margin-bottom:6px;line-height:1.25}.unit h2 span{display:block;font-size:14px;font-weight:400;color:#f0d5db}
 .unit h2 a{color:#fff;display:block;text-decoration:none}.unit h2 a:hover{text-decoration:underline}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:4px}
 .tile{background:#fff;color:#7b1228;text-decoration:none;padding:7px 8px 8px;min-height:80px;display:flex;flex-direction:column;border-radius:2px;position:relative}
@@ -82,7 +82,7 @@ footer{background:var(--maroon);color:#f6e6e9;font-size:15px;padding-block:20px}
 .topics i{margin-left:auto;display:flex;gap:3px}
 .topics i u{width:6px;height:6px;border-radius:50%;border:1px solid #7b1228}.topics i u.on{background:#7b1228}
 .mixlink{display:block;padding:8px 10px;font-weight:700;color:#7b1228}
-@media(min-width:1100px){.table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}.table>*{grid-row:auto}.intro{grid-column:1/-1;margin:0 0 8px;padding:0}.unit{margin:0;grid-column:auto}}
+@media(min-width:1100px){.table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}.table>*{grid-row:auto}.intro{grid-column:1/-1;margin:0 0 28px;padding:0}.unit{margin:0;grid-column:auto}}
 
 .cheer{position:fixed;left:50%;top:42%;z-index:20;display:flex;align-items:flex-end;gap:8px;background:#fff;color:#7b1228;border:2px solid #7b1228;border-radius:12px;padding:8px 14px 8px 8px;box-shadow:0 6px 18px rgba(74,26,36,.25);opacity:0;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .25s}
 .cheer.show{opacity:1;animation:cross .9s cubic-bezier(.2,.8,.3,1) both}
@@ -127,3 +127,9 @@ footer .atoms{width:100%;color:#f6e6e9;opacity:.8}
 .intro h1::before{content:"⚗";display:inline-block;font-size:.7em;margin-right:.25em;transform:translateY(-.1em);animation:bob 3.4s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(-.1em)}50%{transform:translateY(-.25em) rotate(-6deg)}}
 @media (prefers-reduced-motion:reduce){.intro h1::before{animation:none}}
+
+/* home spacing */
+.hero .intro{margin-bottom:28px}
+.hero .intro h1{margin-bottom:12px}
+.hero .intro p{margin:0;line-height:1.6}
+.two{padding-block:48px;gap:48px}

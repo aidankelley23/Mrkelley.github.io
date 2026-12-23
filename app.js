@@ -39,7 +39,7 @@
   }
 
   /* ----- home ----- */
-  const START = `<div class="start wrap"><a class="card" href="#home"><b>Find a topic</b><span>Pick a room and practice</span></a><a class="card" href="#assignments"><b>Find an assignment</b><span>Upcoming work is listed first</span></a><a class="card" href="#parents"><b>I'm a parent</b><span>How this site works</span></a></div>`;
+  const START = '';
   function home() {
     const fin = topics.filter(t => count(t.id) >= GOAL).length;
     main.innerHTML = START + `<div class="hero"><div class="wrap">${SETTINGS.announcement ? `<p class="note">${esc(SETTINGS.announcement)}</p>` : ''}<div class="table">
