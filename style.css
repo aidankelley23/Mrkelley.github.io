@@ -144,3 +144,16 @@ footer .atoms{width:100%;color:#f6e6e9;opacity:.8}
 .welcome p{font-size:18px;color:var(--ink);max-width:560px;margin:0 auto;line-height:1.6}
 .btn{display:inline-block;margin-top:30px;background:var(--maroon);color:#fff;padding:14px 26px;border-radius:4px;text-decoration:none;font-weight:700;font-size:18px}
 .btn:hover{background:#5a0d1d}
+
+/* lab tools and news on the welcome page */
+.labs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.lab{background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px}
+.lab-pic svg{width:72px;height:72px;display:block;margin-bottom:8px}
+.lab b{display:block;color:var(--maroon);font-size:17px}
+.lab span{font-size:15px;color:var(--soft);line-height:1.4}
+.news{list-style:none;padding:0;margin:0}
+.news li{border-top:1px solid var(--line);padding:12px 0}
+.news a{text-decoration:none}.news a b{color:var(--maroon)}.news a:hover b{text-decoration:underline}
+.news p{margin:4px 0 0;font-size:15px;color:var(--ink);line-height:1.5}
+.news .when{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.welcome + .two{padding-block:20px 56px}
