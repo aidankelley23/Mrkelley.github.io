@@ -56,7 +56,7 @@
     if (!pool.length) return home();
     const u = unit || UNITS.find(x => x.id === pool[0].unit), sibs = topics.filter(t => t.unit === u.id);
     main.innerHTML = `<div class="wrap prac"><div>
-      <p class="crumb"><a href="#home">All topics</a> / ${u.name}</p><h1>${mix ? u.name + ', mixed' : pool[0].name}</h1><div class="dots" id="dots"></div>
+      <p class="crumb"><a href="#topics">All topics</a> / ${u.name}</p><h1>${mix ? u.name + ', mixed' : pool[0].name}</h1><div class="dots" id="dots"></div>
       <div class="prob" id="prob"></div></div>
       <aside><section id="rule"></section><section><h2>${u.name}</h2><ul><li><a href="#mix-${u.id}" ${mix ? 'aria-current="page"' : ''}>Mix all of these</a></li>${sibs.map(t => `<li><a href="#practice-${t.id}" ${!mix && t.id === id ? 'aria-current="page"' : ''}>${t.name}</a></li>`).join('')}</ul></section></aside></div>
       <div class="wrap"><details><summary>Periodic table</summary>${ptable()}</details></div>`;
@@ -177,6 +177,9 @@
   });
 
   /* ----- moving between pages ----- */
+  function welcome() {
+    main.innerHTML = `<div class="welcome wrap"><div class="wbox"><h1>Welcome to Mr. Kelley’s Chemistry class</h1><p>Practice the math we use all year. Get hints and worked steps when you need them, and find assignments and study guides here too.</p><a class="btn" href="#topics">Click here to start practicing</a></div></div>`;
+  }
   function go(e) {
     const h = location.hash.slice(1); if (h === 'main') return;
     let m, title = '';
@@ -187,9 +190,10 @@
     else if ((m = h.match(/^review-(\d+)$/)) && REVIEWS[+m[1]]) { reviewPage(+m[1]); title = REVIEWS[+m[1]].title; }
     else if (h === 'parents') { main.innerHTML = `<div class="wrap page"><h1>For parents</h1><p>This site has no student logins and collects no student information. Students practice here, and their progress is saved only in the browser on their own device.</p><p>Please send questions about the site or your student's work to the school office.</p></div>`; title = 'For parents'; }
     else if (h === 'reference') { reference(); title = 'Reference'; }
-    else home();
+    else if (h === 'topics') home();
+    else welcome();
     document.title = (title ? title + ' | ' : '') + SETTINGS.siteName;
-    document.querySelectorAll('nav a').forEach(a => { const on = a.hash === '#' + h || a.hash === '#home' && !/^(assignments|study-guides|reference|parents)$/.test(h); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+    document.querySelectorAll('nav a').forEach(a => { const on = a.hash === '#' + h || a.hash === '#topics' && !/^(assignments|study-guides|reference|parents|home)$/.test(h); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
     if (e) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
   }
   $('#skip').onclick = e => { e.preventDefault(); main.focus(); };

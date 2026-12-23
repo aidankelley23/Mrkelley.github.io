@@ -137,3 +137,10 @@ footer .atoms{width:100%;color:#f6e6e9;opacity:.8}
 .brand-logo{background:#fff;border-radius:4px;padding:4px 8px;height:44px;width:auto;flex:none}
 
 .brand-mr{width:34px;height:41px;flex:none}
+
+/* welcome page */
+.welcome{padding-block:80px;text-align:center}
+.welcome h1{font-size:clamp(30px,5vw,46px);color:var(--maroon);line-height:1.2;margin:0 0 18px}
+.welcome p{font-size:18px;color:var(--ink);max-width:560px;margin:0 auto;line-height:1.6}
+.btn{display:inline-block;margin-top:30px;background:var(--maroon);color:#fff;padding:14px 26px;border-radius:4px;text-decoration:none;font-weight:700;font-size:18px}
+.btn:hover{background:#5a0d1d}
