@@ -40,11 +40,13 @@
 
   /* ----- home ----- */
   const START = '';
+  const chOf = t => parseInt(t.sec, 10);
+  const chapters = () => [...new Set(topics.map(chOf))].sort((x, y) => x - y);
   function home() {
     const fin = topics.filter(t => count(t.id) >= GOAL).length;
     main.innerHTML = START + `<div class="hero"><div class="wrap">${SETTINGS.announcement ? `<p class="note">${esc(SETTINGS.announcement)}</p>` : ''}<div class="table">
       <div class="intro"><h1>Pick a topic and practice</h1><p>Every problem is new, and you can see the steps for each one. Get ${GOAL} right to finish a tile. <b>${fin} of ${topics.length} finished.</b></p></div>
-      ${UNITS.map((u, i) => { const l = topics.filter(t => t.unit === u.id); return l.length ? `<section class="unit" style="--c:${i + 1}"><details><summary><span class="ttl">${u.name}</span><span class="rm">${u.ch.replace('Ch. ', /[,–]/.test(u.ch) ? 'Chapters ' : 'Chapter ')}</span></summary><ul class="topics">${l.map(t => `<li><a class="${count(t.id) >= GOAL ? 'done' : ''}" href="#practice-${t.id}"><b>${t.sym}</b><span>${t.name}</span><i aria-hidden="true">${dots(count(t.id))}</i></a></li>`).join('')}</ul><p><a class="mixlink" href="#mix-${u.id}">Mix all of these</a></p></details></section>` : ''; }).join('')}
+      ${chapters().map((n, i) => { const l = topics.filter(t => chOf(t) === n); return `<section class="unit" style="--c:${i + 1}"><details><summary><span class="ttl">Chapter ${n}</span><span class="rm">${l.length} topic${l.length === 1 ? '' : 's'}</span></summary><ul class="topics">${l.map(t => `<li><a class="${count(t.id) >= GOAL ? 'done' : ''}" href="#practice-${t.id}"><b>${t.sym}</b><span>${t.name}</span><i aria-hidden="true">${dots(count(t.id))}</i></a></li>`).join('')}</ul><p><a class="mixlink" href="#mix-ch-${n}">Mix all of these</a></p></details></section>`; }).join('')}
       </div></div></div>
       <div class="wrap two"><section><h2>Assignments</h2>${list(upcoming.slice(0, 5), 'Nothing is posted right now.')}</section><section><h2>Study guides</h2>${list(guides.slice(0, 5), 'Nothing is posted right now.')}</section></div>`;
   }
@@ -52,9 +54,10 @@
   /* ----- practice ----- */
   let last = '';
   function practice(id, mix) {
-    const unit = mix ? UNITS.find(u => u.id === id) : null, pool = mix ? topics.filter(t => t.unit === id) : topics.filter(t => t.id === id);
+    const chap = mix && /^ch-(\d+)$/.exec(id), unit = mix && !chap ? UNITS.find(u => u.id === id) : null;
+    const pool = chap ? topics.filter(t => chOf(t) === +chap[1]) : mix ? topics.filter(t => t.unit === id) : topics.filter(t => t.id === id);
     if (!pool.length) return home();
-    const u = unit || UNITS.find(x => x.id === pool[0].unit), sibs = topics.filter(t => t.unit === u.id);
+    const u = chap ? { id, name: 'Chapter ' + chap[1] } : unit || UNITS.find(x => x.id === pool[0].unit), sibs = chap ? pool : topics.filter(t => t.unit === u.id);
     main.innerHTML = `<div class="wrap prac"><div>
       <p class="crumb"><a href="#topics">All topics</a> / ${u.name}</p><h1>${mix ? u.name + ', mixed' : pool[0].name}</h1><div class="dots" id="dots"></div>
       <div class="prob" id="prob"></div></div>
@@ -218,7 +221,7 @@
     const h = location.hash.slice(1); if (h === 'main') return;
     let m, title = '';
     if ((m = h.match(/^practice-(.+)/)) && topics.some(t => t.id === m[1])) { practice(m[1]); title = topics.find(t => t.id === m[1]).name; }
-    else if ((m = h.match(/^mix-(.+)/)) && UNITS.some(u => u.id === m[1])) { practice(m[1], true); title = 'Mixed practice'; }
+    else if ((m = h.match(/^mix-(.+)/)) && (UNITS.some(u => u.id === m[1]) || /^ch-\d+$/.test(m[1]))) { practice(m[1], true); title = 'Mixed practice'; }
     else if (h === 'assignments') { main.innerHTML = `<div class="wrap page"><h1>Assignments</h1>${list(upcoming, 'Nothing is posted right now.')}${past.length ? `<h2>Earlier assignments</h2>${list(past)}` : ''}</div>`; title = 'Assignments'; }
     else if (h === 'study-guides') { main.innerHTML = `<div class="wrap page"><h1>Study guides</h1>${list(guides, 'Nothing is posted right now.')}${reviewsHtml()}</div>`; title = 'Study guides'; }
     else if ((m = h.match(/^review-(\d+)$/)) && REVIEWS[+m[1]]) { reviewPage(+m[1]); title = REVIEWS[+m[1]].title; }
