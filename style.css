@@ -133,3 +133,5 @@ footer .atoms{width:100%;color:#f6e6e9;opacity:.8}
 .hero .intro h1{margin-bottom:12px}
 .hero .intro p{margin:0;line-height:1.6}
 .two{padding-block:48px;gap:48px}
+
+.brand-logo{background:#fff;border-radius:4px;padding:4px 8px;height:44px;width:auto;flex:none}
