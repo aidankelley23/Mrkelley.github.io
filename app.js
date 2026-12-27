@@ -198,17 +198,22 @@
   ];
   const ELEMS = ELEMENTS.map(e => [e.n, e.s]);
   const DECKS = {
-    poly: { title: 'Polyatomic ion flashcards', intro: 'Click the card to flip it. One side has the formula and charge, and the other side has the name.', cards: POLY, reversible: false },
-    elem: { title: 'Element symbol flashcards', intro: 'Click the card to flip it. One side has the element name, and the other side has its symbol.', cards: ELEMS, reversible: true }
+    poly: { key: 'poly', base: 'polyatomic', title: 'Polyatomic ions', intro: 'Click the card to flip it. One side has the formula and charge, and the other side has the name.', typeIntro: 'Read the name, then type the formula with its charge, such as SO4 2- or NH4+.', cards: POLY, reversible: false, promptIdx: 1, caseSensitive: false },
+    elem: { key: 'elem', base: 'element-symbols', title: 'Element symbols', intro: 'Click the card to flip it. One side has the element name, and the other side has its symbol.', typeIntro: 'Read the element name, then type its symbol. Capital and lowercase letters count.', cards: ELEMS, reversible: true, promptIdx: 0, caseSensitive: true }
   };
-  function flashcards(key) {
-    const d = DECKS[key];
+  const plainText = s => s.replace(/<[^>]+>/g, '').replace(/[−–⁻]/g, '-').replace(/⁺/g, '+').replace(/[\s^{}]/g, '');
+  const sameAnswer = (typed, answer, cs) => { const f = s => cs ? plainText(s) : plainText(s).toLowerCase(); return f(typed) === f(answer); };
+  const fcChrome = (d, typing) => {
+    const deckNav = ['poly', 'elem'].map(k => `<a href="#${DECKS[k].base}${typing ? '-type' : ''}" ${k === d.key ? 'aria-current="page"' : ''}>${DECKS[k].title}</a>`).join('');
+    const modeNav = `<a href="#${d.base}" ${!typing ? 'aria-current="page"' : ''}>Flip cards</a><a href="#${d.base}-type" ${typing ? 'aria-current="page"' : ''}>Type the answer</a>`;
+    return `<p class="crumb"><a href="#topics">Practice</a> / ${d.title}</p><h1>${d.title}${typing ? ': type it in' : ' flashcards'}</h1><nav class="fdeck" aria-label="Flashcard decks">${deckNav}</nav><nav class="fdeck" aria-label="Flashcard mode">${modeNav}</nav>`;
+  };
+  function flashcards(d) {
     let deck = d.cards.slice(), i = 0, flip = false, rev = false;
     const draw = () => {
       const [f, b] = rev ? [deck[i][1], deck[i][0]] : deck[i];
-      main.innerHTML = `<div class="wrap page"><p class="crumb"><a href="#topics">Practice</a> / ${d.title.replace(' flashcards', '')}</p><h1>${d.title}</h1><p>${d.intro}</p>
-        <nav class="fdeck" aria-label="Flashcard decks"><a href="#polyatomic" ${key === 'poly' ? 'aria-current="page"' : ''}>Polyatomic ions</a><a href="#element-symbols" ${key === 'elem' ? 'aria-current="page"' : ''}>Element symbols</a></nav>
-        <button class="flash${flip ? ' back' : ''}" id="flash" aria-label="Flip card">${flip ? `<span>${b}</span>` : `<span>${f}</span>`}</button>
+      main.innerHTML = `<div class="wrap page">${fcChrome(d, false)}<p>${d.intro}</p>
+        <button class="flash${flip ? ' back' : ''}" id="flash" aria-label="Flip card"><span>${flip ? b : f}</span></button>
         <div class="fnav"><button id="fprev" class="btn2">← Previous</button><span>${i + 1} of ${deck.length}</span><button id="fnext" class="btn2">Next →</button></div>
         <p class="fshuf">${d.reversible ? `<button id="frev" class="link">${rev ? 'Show the name first' : 'Show the symbol first'}</button> · ` : ''}<button id="fshuf" class="link">Shuffle the cards</button></p></div>`;
       $('#flash').onclick = () => { flip = !flip; draw(); };
@@ -216,6 +221,24 @@
       $('#fnext').onclick = () => { i = (i + 1) % deck.length; flip = false; draw(); };
       $('#fshuf').onclick = () => { deck = deck.slice().sort(() => Math.random() - 0.5); i = 0; flip = false; draw(); };
       if ($('#frev')) $('#frev').onclick = () => { rev = !rev; flip = false; draw(); };
+    };
+    draw();
+  }
+  function typeCards(d) {
+    let deck = d.cards.slice(), i = 0;
+    const draw = () => {
+      const pair = deck[i], prompt = pair[d.promptIdx], answer = pair[1 - d.promptIdx];
+      main.innerHTML = `<div class="wrap page">${fcChrome(d, true)}<p>${d.typeIntro}</p>
+        <div class="flash prompt"><span>${prompt}</span></div>
+        <form id="tform" class="tform"><label for="tans">Type the ${d.promptIdx === 0 ? 'symbol' : 'formula'}</label><div class="trow"><input id="tans" class="tinput" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn2" type="submit">Check</button></div></form>
+        <p id="tmsg" class="tmsg" aria-live="polite"></p>
+        <div class="fnav"><button id="tprev" class="btn2">← Previous</button><span>${i + 1} of ${deck.length}</span><button id="tnext" class="btn2">Next →</button></div>
+        <p class="fshuf"><button id="tshuf" class="link">Shuffle the cards</button></p></div>`;
+      $('#tans').focus();
+      $('#tform').onsubmit = e => { e.preventDefault(); const v = $('#tans').value; if (!v.trim()) return; $('#tmsg').innerHTML = sameAnswer(v, answer, d.caseSensitive) ? '<b class="good">Correct!</b>' : `<b class="bad">Not quite.</b> The answer is <b>${answer}</b>.`; };
+      $('#tprev').onclick = () => { i = (i - 1 + deck.length) % deck.length; draw(); };
+      $('#tnext').onclick = () => { i = (i + 1) % deck.length; draw(); };
+      $('#tshuf').onclick = () => { deck = deck.slice().sort(() => Math.random() - 0.5); i = 0; draw(); };
     };
     draw();
   }
@@ -235,8 +258,10 @@
     else if ((m = h.match(/^review-(\d+)$/)) && REVIEWS[+m[1]]) { reviewPage(+m[1]); title = REVIEWS[+m[1]].title; }
     else if (h === 'parents') { main.innerHTML = `<div class="wrap page"><h1>For parents</h1><p>This site has no student logins and collects no student information. Students practice here, and their progress is saved only in the browser on their own device.</p><p>Please send questions about the site or your student's work to the school office.</p></div>`; title = 'For parents'; }
     else if (h === 'reference') { reference(); title = 'Reference'; }
-    else if (h === 'polyatomic') flashcards('poly');
-    else if (h === 'element-symbols') flashcards('elem');
+    else if (h === 'polyatomic') flashcards(DECKS.poly);
+    else if (h === 'polyatomic-type') typeCards(DECKS.poly);
+    else if (h === 'element-symbols') flashcards(DECKS.elem);
+    else if (h === 'element-symbols-type') typeCards(DECKS.elem);
     else if (h === 'topics') home();
     else welcome();
     document.title = (title ? title + ' | ' : '') + SETTINGS.siteName;
