@@ -196,25 +196,33 @@
     ['O<sub>2</sub><sup>2−</sup>', 'peroxide'], ['S<sub>2</sub>O<sub>3</sub><sup>2−</sup>', 'thiosulfate'], ['ClO<sub>4</sub><sup>−</sup>', 'perchlorate'], ['ClO<sub>3</sub><sup>−</sup>', 'chlorate'],
     ['ClO<sub>2</sub><sup>−</sup>', 'chlorite'], ['ClO<sup>−</sup>', 'hypochlorite']
   ];
-  function polyatomic() {
-    let deck = POLY.slice(), i = 0, flip = false;
+  const ELEMS = ELEMENTS.map(e => [e.n, e.s]);
+  const DECKS = {
+    poly: { title: 'Polyatomic ion flashcards', intro: 'Click the card to flip it. One side has the formula and charge, and the other side has the name.', cards: POLY, reversible: false },
+    elem: { title: 'Element symbol flashcards', intro: 'Click the card to flip it. One side has the element name, and the other side has its symbol.', cards: ELEMS, reversible: true }
+  };
+  function flashcards(key) {
+    const d = DECKS[key];
+    let deck = d.cards.slice(), i = 0, flip = false, rev = false;
     const draw = () => {
-      const [f, n] = deck[i];
-      main.innerHTML = `<div class="wrap page"><p class="crumb"><a href="#topics">Practice</a> / Polyatomic ions</p><h1>Polyatomic ion flashcards</h1><p>Click the card to flip it. One side has the formula and charge, and the other side has the name.</p>
-        <button class="flash${flip ? ' back' : ''}" id="flash" aria-label="Flip card">${flip ? `<span>${n}</span>` : `<span>${f}</span>`}</button>
+      const [f, b] = rev ? [deck[i][1], deck[i][0]] : deck[i];
+      main.innerHTML = `<div class="wrap page"><p class="crumb"><a href="#topics">Practice</a> / ${d.title.replace(' flashcards', '')}</p><h1>${d.title}</h1><p>${d.intro}</p>
+        <nav class="fdeck" aria-label="Flashcard decks"><a href="#polyatomic" ${key === 'poly' ? 'aria-current="page"' : ''}>Polyatomic ions</a><a href="#element-symbols" ${key === 'elem' ? 'aria-current="page"' : ''}>Element symbols</a></nav>
+        <button class="flash${flip ? ' back' : ''}" id="flash" aria-label="Flip card">${flip ? `<span>${b}</span>` : `<span>${f}</span>`}</button>
         <div class="fnav"><button id="fprev" class="btn2">← Previous</button><span>${i + 1} of ${deck.length}</span><button id="fnext" class="btn2">Next →</button></div>
-        <p class="fshuf"><button id="fshuf" class="link">Shuffle the cards</button></p></div>`;
+        <p class="fshuf">${d.reversible ? `<button id="frev" class="link">${rev ? 'Show the name first' : 'Show the symbol first'}</button> · ` : ''}<button id="fshuf" class="link">Shuffle the cards</button></p></div>`;
       $('#flash').onclick = () => { flip = !flip; draw(); };
       $('#fprev').onclick = () => { i = (i - 1 + deck.length) % deck.length; flip = false; draw(); };
       $('#fnext').onclick = () => { i = (i + 1) % deck.length; flip = false; draw(); };
       $('#fshuf').onclick = () => { deck = deck.slice().sort(() => Math.random() - 0.5); i = 0; flip = false; draw(); };
+      if ($('#frev')) $('#frev').onclick = () => { rev = !rev; flip = false; draw(); };
     };
     draw();
   }
   function welcome() {
     const tools = LABS.map(t => `<li class="lab"><div class="lab-pic">${t.svg}</div><b>${t.name}</b><span>${t.desc}</span></li>`).join('');
     const news = (window.NEWS || []).map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b></a><span class="when">${esc(n.when)} · ${esc(n.source)}</span><p>${esc(n.summary)}</p></li>`).join('');
-    main.innerHTML = `<div class="welcome wrap"><div class="wbox"><h1>Welcome to Mr. Kelley’s Chemistry class</h1><p>Practice the math we use all year. Get hints and worked steps when you need them, and find assignments and study guides here too.</p><a class="btn" href="#topics">Click here to start practicing</a><p class="study-link"><a href="#polyatomic">Study tool: polyatomic ion flashcards →</a></p></div></div>
+    main.innerHTML = `<div class="welcome wrap"><div class="wbox"><h1>Welcome to Mr. Kelley’s Chemistry class</h1><p>Practice the math we use all year. Get hints and worked steps when you need them, and find assignments and study guides here too.</p><a class="btn" href="#topics">Click here to start practicing</a><p class="study-link">Study tools: <a href="#polyatomic">Polyatomic ion flashcards</a> · <a href="#element-symbols">Element symbol flashcards</a></p></div></div>
       <div class="wrap two"><section><h2>Common lab tools</h2><ul class="labs">${tools}</ul></section><section><h2>Chemistry in the news</h2><ul class="news">${news}</ul><p class="when">Updated by hand, December 22, 2026.</p></section></div>`;
   }
   function go(e) {
@@ -227,7 +235,8 @@
     else if ((m = h.match(/^review-(\d+)$/)) && REVIEWS[+m[1]]) { reviewPage(+m[1]); title = REVIEWS[+m[1]].title; }
     else if (h === 'parents') { main.innerHTML = `<div class="wrap page"><h1>For parents</h1><p>This site has no student logins and collects no student information. Students practice here, and their progress is saved only in the browser on their own device.</p><p>Please send questions about the site or your student's work to the school office.</p></div>`; title = 'For parents'; }
     else if (h === 'reference') { reference(); title = 'Reference'; }
-    else if (h === 'polyatomic') polyatomic();
+    else if (h === 'polyatomic') flashcards('poly');
+    else if (h === 'element-symbols') flashcards('elem');
     else if (h === 'topics') home();
     else welcome();
     document.title = (title ? title + ' | ' : '') + SETTINGS.siteName;

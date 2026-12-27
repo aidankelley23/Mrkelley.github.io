@@ -168,3 +168,4 @@ footer .atoms{width:100%;color:#f6e6e9;opacity:.8}
 .btn2:hover{background:#5a0d1d}
 .fshuf{text-align:center;margin-top:18px}
 .fshuf .link{color:var(--maroon)}
+.fdeck{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.fdeck a{padding:8px 14px;border:2px solid var(--maroon);border-radius:4px;color:var(--maroon);text-decoration:none;font-weight:700}.fdeck a[aria-current]{background:var(--maroon);color:#fff}
