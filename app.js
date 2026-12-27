@@ -28,7 +28,7 @@
 
   /* ----- encouragement ----- */
   const CHEERS = ['Nice work!', 'That\'s it!', 'Sharp thinking!', 'You\'ve got this!', 'Another one down!', 'Keep it up!', 'Right on target!'];
-  const KNIGHT = '<img class="knight" src="images/mr-kelley.png" alt="" aria-hidden="true">';
+  const KNIGHT = '<img class="knight" src="images/mr-face.png" alt="" aria-hidden="true">';
   let cheerTimer;
   function cheer() {
     let el = document.getElementById('cheer');
