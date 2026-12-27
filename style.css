@@ -208,6 +208,9 @@ footer .atoms{width:100%;color:#f6e6e9;opacity:.8}
 
 .unit summary{flex-direction:row !important;justify-content:flex-start !important;align-items:center !important;text-align:left}
 .unit details{background:transparent;border:0;box-shadow:none}
-.unit details[open]{background:transparent}
+.unit details[open]{background:#fff;padding:6px 0 12px}
+.unit details[open] .topics a,.unit details[open] .topics b,.unit details[open] .topics span{color:var(--maroon)}
+.unit details[open] .mixlink{color:var(--maroon)}
+.unit details[open] .topics li{border-color:var(--line)}
 
 .welcome .wrow{gap:36px}
