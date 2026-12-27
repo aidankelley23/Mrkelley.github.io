@@ -272,7 +272,7 @@
   function welcome() {
     const tools = LABS.map(t => `<li class="lab"><div class="lab-pic">${t.svg}</div><b>${t.name}</b><span>${t.desc}</span></li>`).join('');
     const news = (window.NEWS || []).map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b></a><span class="when">${esc(n.when)} · ${esc(n.source)}</span><p>${esc(n.summary)}</p></li>`).join('');
-    main.innerHTML = `<div class="welcome wrap"><div class="wbox"><img class="mr-hero" src="images/mr-kelley.png" alt="Cartoon of Mr. Kelley"><h1>Welcome to Mr. Kelley’s Chemistry class</h1><p>Practice the math we use all year. Get hints and worked steps when you need them, and find assignments and study guides here too.</p><a class="btn" href="#topics">Click here to start practicing</a></div></div>
+    main.innerHTML = `<div class="welcome wrap"><div class="wrow"><div class="wchar"><div class="bubble">Welcome to Mr. Kelley’s Chemistry website!</div><img class="mr-full" src="images/mr-kelley.png" alt="Cartoon of Mr. Kelley"></div><div class="wbox"><h1>Welcome to Mr. Kelley’s Chemistry class</h1><p>Practice the math we use all year. Get hints and worked steps when you need them, and find assignments and study guides here too.</p><a class="btn" href="#topics">Click here to start practicing</a></div></div></div>
       <div class="wrap two"><section><h2>Common lab tools</h2><ul class="labs">${tools}</ul></section><section><h2>Chemistry in the news</h2><ul class="news">${news}</ul><p class="when">Updated by hand, December 22, 2026.</p></section></div>`;
   }
   let fcNav = null;
