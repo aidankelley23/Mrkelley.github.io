@@ -197,14 +197,25 @@
     ['ClO<sub>2</sub><sup>−</sup>', 'chlorite'], ['ClO<sup>−</sup>', 'hypochlorite']
   ];
   const ELEMS = ELEMENTS.filter(e => e.z <= 92 && ![43, 61, 85, 87].includes(e.z)).map(e => [e.n, e.s]);
+  const UNIT_CARDS = [
+    ['n', 'number of moles'], ['P', 'pressure'], ['atm', 'atmosphere, a unit of pressure'], ['torr', 'a unit of pressure (760 torr = 1 atm)'],
+    ['kPa', 'kilopascal, a unit of pressure'], ['V', 'volume'], ['L', 'liter, a unit of volume'], ['mL', 'milliliter, a unit of volume'],
+    ['T', 'temperature'], ['K', 'kelvin, a unit of temperature'], ['R', 'gas constant'], ['m', 'mass'],
+    ['g', 'gram, a unit of mass'], ['kg', 'kilogram, a unit of mass'], ['mol', 'mole, the unit for an amount of substance'], ['M', 'molarity (moles per liter)'],
+    ['q', 'heat'], ['J', 'joule, a unit of energy'], ['cal', 'calorie, a unit of energy'], ['s', 'second, a unit of time'],
+    ['min', 'minute, a unit of time'], ['amu', 'atomic mass unit'], ['Z', 'atomic number'], ['A', 'mass number'],
+    ['pH', 'measure of acidity'], ['K<sub>a</sub>', 'acid dissociation constant'], ['K<sub>sp</sub>', 'solubility product constant'], ['K<sub>eq</sub>', 'equilibrium constant'],
+    ['(s)', 'solid'], ['(l)', 'liquid'], ['(g)', 'gas'], ['(aq)', 'dissolved in water'], ['STP', 'standard temperature and pressure'], ['ppm', 'parts per million']
+  ];
   const DECKS = {
-    poly: { key: 'poly', base: 'polyatomic', title: 'Polyatomic ions', intro: 'Click the card to flip it. One side has the formula and charge, and the other side has the name.', typeIntro: 'Read the name, then type the formula with its charge, such as SO4 2- or NH4+.', cards: POLY, reversible: false, promptIdx: 1, caseSensitive: false },
-    elem: { key: 'elem', base: 'element-symbols', title: 'Element symbols', intro: 'The 88 elements that occur naturally. Click the card to flip it: one side has the element name, and the other side has its symbol.', typeIntro: 'Read the element name, then type its symbol. Capital and lowercase letters count.', cards: ELEMS, reversible: true, promptIdx: 0, caseSensitive: true }
+    poly: { key: 'poly', base: 'polyatomic', title: 'Polyatomic ions', intro: 'Click the card to flip it. One side has the formula and charge, and the other side has the name.', typeIntro: 'Read the name, then type the formula with its charge, such as SO4 2- or NH4+.', cards: POLY, reversible: false, promptIdx: 1, caseSensitive: false, typeLabel: 'formula' },
+    elem: { key: 'elem', base: 'element-symbols', title: 'Element symbols', intro: 'The 88 elements that occur naturally. Click the card to flip it: one side has the element name, and the other side has its symbol.', typeIntro: 'Read the element name, then type its symbol. Capital and lowercase letters count.', cards: ELEMS, reversible: true, promptIdx: 0, caseSensitive: true, typeLabel: 'symbol' },
+    units: { key: 'units', base: 'units', title: 'Units and symbols', intro: 'Click the card to flip it: one side has the symbol, and the other side has what it stands for.', typeIntro: 'Read what the symbol stands for, then type the symbol. Capital and lowercase letters count.', cards: UNIT_CARDS, reversible: true, promptIdx: 1, caseSensitive: true, typeLabel: 'symbol' }
   };
   const plainText = s => s.replace(/<[^>]+>/g, '').replace(/[−–⁻]/g, '-').replace(/⁺/g, '+').replace(/[\s^{}]/g, '');
   const sameAnswer = (typed, answer, cs) => { const f = s => cs ? plainText(s) : plainText(s).toLowerCase(); return f(typed) === f(answer); };
   const fcChrome = (d, typing) => {
-    const deckNav = ['poly', 'elem'].map(k => `<a href="#${DECKS[k].base}${typing ? '-type' : ''}" ${k === d.key ? 'aria-current="page"' : ''}>${DECKS[k].title}</a>`).join('');
+    const deckNav = ['poly', 'elem', 'units'].map(k => `<a href="#${DECKS[k].base}${typing ? '-type' : ''}" ${k === d.key ? 'aria-current="page"' : ''}>${DECKS[k].title}</a>`).join('');
     const modeNav = `<a href="#${d.base}" ${!typing ? 'aria-current="page"' : ''}>Flip cards</a><a href="#${d.base}-type" ${typing ? 'aria-current="page"' : ''}>Type the answer</a>`;
     return `<p class="crumb"><a href="#topics">Practice</a> / ${d.title}</p><h1>${d.title}${typing ? ': type it in' : ' flashcards'}</h1><nav class="fdeck" aria-label="Flashcard decks">${deckNav}</nav><nav class="fdeck" aria-label="Flashcard mode">${modeNav}</nav>`;
   };
@@ -237,7 +248,7 @@
       const pair = deck[i], prompt = pair[d.promptIdx], answer = pair[1 - d.promptIdx];
       main.innerHTML = `<div class="wrap page">${fcChrome(d, true)}<p>${d.typeIntro}</p>
         <div class="flash prompt"><span>${prompt}</span></div>
-        <form id="tform" class="tform"><label for="tans">Type the ${d.promptIdx === 0 ? 'symbol' : 'formula'}</label><div class="trow"><input id="tans" class="tinput" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn2" type="submit">Check</button></div></form>
+        <form id="tform" class="tform"><label for="tans">Type the ${d.typeLabel}</label><div class="trow"><input id="tans" class="tinput" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn2" type="submit">Check</button></div></form>
         <p id="tmsg" class="tmsg" aria-live="polite"></p>
         <div class="fnav"><button id="tprev" class="btn2">← Previous</button><span>${i + 1} of ${deck.length}</span><button id="tnext" class="btn2">Next →</button></div>
         <p class="fshuf"><button id="tshuf" class="link">Shuffle the cards</button></p></div>`;
@@ -284,6 +295,8 @@
     else if (h === 'polyatomic-type') typeCards(DECKS.poly);
     else if (h === 'element-symbols') flashcards(DECKS.elem);
     else if (h === 'element-symbols-type') typeCards(DECKS.elem);
+    else if (h === 'units') flashcards(DECKS.units);
+    else if (h === 'units-type') typeCards(DECKS.units);
     else if (h === 'topics') home();
     else welcome();
     document.title = (title ? title + ' | ' : '') + SETTINGS.siteName;
