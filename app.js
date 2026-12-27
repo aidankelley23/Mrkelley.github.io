@@ -232,7 +232,7 @@
     draw();
   }
   function typeCards(d) {
-    let deck = d.cards.slice(), i = 0;
+    let deck = d.cards.slice(), i = 0, seq = 0;
     const draw = () => {
       const pair = deck[i], prompt = pair[d.promptIdx], answer = pair[1 - d.promptIdx];
       main.innerHTML = `<div class="wrap page">${fcChrome(d, true)}<p>${d.typeIntro}</p>
@@ -242,10 +242,19 @@
         <div class="fnav"><button id="tprev" class="btn2">← Previous</button><span>${i + 1} of ${deck.length}</span><button id="tnext" class="btn2">Next →</button></div>
         <p class="fshuf"><button id="tshuf" class="link">Shuffle the cards</button></p></div>`;
       $('#tans').focus();
-      $('#tform').onsubmit = e => { e.preventDefault(); const v = $('#tans').value; if (!v.trim()) return; $('#tmsg').innerHTML = sameAnswer(v, answer, d.caseSensitive) ? '<b class="good">Correct!</b>' : `<b class="bad">Not quite.</b> The answer is <b>${answer}</b>.`; };
-      $('#tprev').onclick = () => { i = (i - 1 + deck.length) % deck.length; draw(); };
-      $('#tnext').onclick = () => { i = (i + 1) % deck.length; draw(); };
-      $('#tshuf').onclick = () => { deck = deck.slice().sort(() => Math.random() - 0.5); i = 0; draw(); };
+      $('#tform').onsubmit = e => {
+        e.preventDefault(); const v = $('#tans').value; if (!v.trim()) return;
+        const my = ++seq;
+        if (sameAnswer(v, answer, d.caseSensitive)) {
+          $('#tmsg').innerHTML = '<b class="good">Correct!</b>';
+          setTimeout(() => { if (my === seq && $('#tform')) { i = (i + 1) % deck.length; draw(); } }, 900);
+        } else {
+          $('#tmsg').innerHTML = `<b class="bad">Not quite.</b> The answer is <b>${answer}</b>.`;
+        }
+      };
+      $('#tprev').onclick = () => { seq++; i = (i - 1 + deck.length) % deck.length; draw(); };
+      $('#tnext').onclick = () => { seq++; i = (i + 1) % deck.length; draw(); };
+      $('#tshuf').onclick = () => { seq++; deck = deck.slice().sort(() => Math.random() - 0.5); i = 0; draw(); };
     };
     draw();
   }
