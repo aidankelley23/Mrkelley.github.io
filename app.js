@@ -196,10 +196,10 @@
     ['O<sub>2</sub><sup>2−</sup>', 'peroxide'], ['S<sub>2</sub>O<sub>3</sub><sup>2−</sup>', 'thiosulfate'], ['ClO<sub>4</sub><sup>−</sup>', 'perchlorate'], ['ClO<sub>3</sub><sup>−</sup>', 'chlorate'],
     ['ClO<sub>2</sub><sup>−</sup>', 'chlorite'], ['ClO<sup>−</sup>', 'hypochlorite']
   ];
-  const ELEMS = ELEMENTS.map(e => [e.n, e.s]);
+  const ELEMS = ELEMENTS.filter(e => e.z <= 92 && ![43, 61, 85, 87].includes(e.z)).map(e => [e.n, e.s]);
   const DECKS = {
     poly: { key: 'poly', base: 'polyatomic', title: 'Polyatomic ions', intro: 'Click the card to flip it. One side has the formula and charge, and the other side has the name.', typeIntro: 'Read the name, then type the formula with its charge, such as SO4 2- or NH4+.', cards: POLY, reversible: false, promptIdx: 1, caseSensitive: false },
-    elem: { key: 'elem', base: 'element-symbols', title: 'Element symbols', intro: 'Click the card to flip it. One side has the element name, and the other side has its symbol.', typeIntro: 'Read the element name, then type its symbol. Capital and lowercase letters count.', cards: ELEMS, reversible: true, promptIdx: 0, caseSensitive: true }
+    elem: { key: 'elem', base: 'element-symbols', title: 'Element symbols', intro: 'The 88 elements that occur naturally. Click the card to flip it: one side has the element name, and the other side has its symbol.', typeIntro: 'Read the element name, then type its symbol. Capital and lowercase letters count.', cards: ELEMS, reversible: true, promptIdx: 0, caseSensitive: true }
   };
   const plainText = s => s.replace(/<[^>]+>/g, '').replace(/[−–⁻]/g, '-').replace(/⁺/g, '+').replace(/[\s^{}]/g, '');
   const sameAnswer = (typed, answer, cs) => { const f = s => cs ? plainText(s) : plainText(s).toLowerCase(); return f(typed) === f(answer); };
