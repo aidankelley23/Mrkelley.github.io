@@ -28,12 +28,12 @@
 
   /* ----- encouragement ----- */
   const CHEERS = ['Nice work!', 'That\'s it!', 'Sharp thinking!', 'You\'ve got this!', 'Another one down!', 'Keep it up!', 'Right on target!'];
-  const KNIGHT = '<svg viewBox="0 0 80 96" aria-hidden="true" class="knight"><g class="sword"><rect x="66" y="6" width="5" height="44" rx="2" fill="#c9a24a"/><rect x="60" y="50" width="17" height="5" rx="2" fill="#c9a24a"/><rect x="66" y="55" width="5" height="10" fill="#4a1a24"/></g><rect x="26" y="62" width="28" height="22" rx="9" fill="#7b1228"/><rect x="30" y="64" width="20" height="17" rx="6" fill="#c8ced6"/><rect x="30" y="72" width="20" height="3" fill="#c9a24a"/><rect x="26" y="78" width="28" height="4" rx="2" fill="#c9a24a"/><circle cx="25" cy="66" r="6" fill="#c8ced6"/><circle cx="55" cy="66" r="6" fill="#c8ced6"/><path d="M25 66h0" stroke="#c9a24a" stroke-width="2"/><rect x="29" y="82" width="8" height="10" rx="3" fill="#4a1a24"/><rect x="43" y="82" width="8" height="10" rx="3" fill="#4a1a24"/><circle cx="40" cy="38" r="24" fill="#f7d9b5"/><path d="M16 36a24 24 0 0 1 48 0z" fill="#c8ced6"/><path d="M16 36h48v4H16z" fill="#c9a24a"/><ellipse cx="40" cy="14" rx="5" ry="9" fill="#c9a24a"/><circle cx="32" cy="42" r="5" fill="#fff"/><circle cx="48" cy="42" r="5" fill="#fff"/><circle cx="33" cy="43" r="2.8" fill="#4a1a24"/><circle cx="49" cy="43" r="2.8" fill="#4a1a24"/><circle cx="34" cy="42" r="1" fill="#fff"/><circle cx="50" cy="42" r="1" fill="#fff"/><circle cx="24" cy="51" r="4" fill="#f09aa8" opacity=".7"/><circle cx="56" cy="51" r="4" fill="#f09aa8" opacity=".7"/><path d="M30 51q10 10 20 0" stroke="#4a1a24" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
+  const KNIGHT = '<img class="knight" src="images/mr-kelley.png" alt="" aria-hidden="true">';
   let cheerTimer;
   function cheer() {
     let el = document.getElementById('cheer');
     if (!el) { el = document.createElement('div'); el.id = 'cheer'; el.className = 'cheer'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
-    el.innerHTML = `${KNIGHT}<div><b class="nm">Theo</b><p>${CHEERS[Math.floor(Math.random() * CHEERS.length)]}</p></div>`;
+    el.innerHTML = `${KNIGHT}<div><b class="nm">Mr. Kelley</b><p>${CHEERS[Math.floor(Math.random() * CHEERS.length)]}</p></div>`;
     el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
     clearTimeout(cheerTimer); cheerTimer = setTimeout(() => el.classList.remove('show'), 2600);
   }
@@ -272,7 +272,7 @@
   function welcome() {
     const tools = LABS.map(t => `<li class="lab"><div class="lab-pic">${t.svg}</div><b>${t.name}</b><span>${t.desc}</span></li>`).join('');
     const news = (window.NEWS || []).map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b></a><span class="when">${esc(n.when)} · ${esc(n.source)}</span><p>${esc(n.summary)}</p></li>`).join('');
-    main.innerHTML = `<div class="welcome wrap"><div class="wbox"><h1>Welcome to Mr. Kelley’s Chemistry class</h1><p>Practice the math we use all year. Get hints and worked steps when you need them, and find assignments and study guides here too.</p><a class="btn" href="#topics">Click here to start practicing</a></div></div>
+    main.innerHTML = `<div class="welcome wrap"><div class="wbox"><img class="mr-hero" src="images/mr-kelley.png" alt="Cartoon of Mr. Kelley"><h1>Welcome to Mr. Kelley’s Chemistry class</h1><p>Practice the math we use all year. Get hints and worked steps when you need them, and find assignments and study guides here too.</p><a class="btn" href="#topics">Click here to start practicing</a></div></div>
       <div class="wrap two"><section><h2>Common lab tools</h2><ul class="labs">${tools}</ul></section><section><h2>Chemistry in the news</h2><ul class="news">${news}</ul><p class="when">Updated by hand, December 22, 2026.</p></section></div>`;
   }
   let fcNav = null;
