@@ -180,3 +180,4 @@ footer .atoms{width:100%;color:#f6e6e9;opacity:.8}
 .tinput:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .tmsg{text-align:center;min-height:1.8em;font-size:18px;margin:14px 0}
 .good{color:var(--good)}.bad{color:var(--bad)}
+.keyhint{font-size:15px;color:var(--soft);text-align:center;margin:0 0 6px}

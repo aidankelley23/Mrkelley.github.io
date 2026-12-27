@@ -212,7 +212,7 @@
     let deck = d.cards.slice(), i = 0, flip = false, rev = false;
     const draw = () => {
       const [f, b] = rev ? [deck[i][1], deck[i][0]] : deck[i];
-      main.innerHTML = `<div class="wrap page">${fcChrome(d, false)}<p>${d.intro}</p>
+      main.innerHTML = `<div class="wrap page">${fcChrome(d, false)}<p>${d.intro}</p><p class="keyhint">Keyboard: ← and → move between cards, ↑ flips the card.</p>
         <button class="flash${flip ? ' back' : ''}" id="flash" aria-label="Flip card"><span>${flip ? b : f}</span></button>
         <div class="fnav"><button id="fprev" class="btn2">← Previous</button><span>${i + 1} of ${deck.length}</span><button id="fnext" class="btn2">Next →</button></div>
         <p class="fshuf">${d.reversible ? `<button id="frev" class="link">${rev ? 'Show the name first' : 'Show the symbol first'}</button> · ` : ''}<button id="fshuf" class="link">Shuffle the cards</button></p></div>`;
@@ -221,6 +221,13 @@
       $('#fnext').onclick = () => { i = (i + 1) % deck.length; flip = false; draw(); };
       $('#fshuf').onclick = () => { deck = deck.slice().sort(() => Math.random() - 0.5); i = 0; flip = false; draw(); };
       if ($('#frev')) $('#frev').onclick = () => { rev = !rev; flip = false; draw(); };
+      fcNav = e => {
+        if (e.key === 'ArrowRight') $('#fnext').click();
+        else if (e.key === 'ArrowLeft') $('#fprev').click();
+        else if (e.key === 'ArrowUp') $('#flash').click();
+        else return;
+        e.preventDefault();
+      };
     };
     draw();
   }
@@ -248,8 +255,14 @@
     main.innerHTML = `<div class="welcome wrap"><div class="wbox"><h1>Welcome to Mr. Kelley’s Chemistry class</h1><p>Practice the math we use all year. Get hints and worked steps when you need them, and find assignments and study guides here too.</p><a class="btn" href="#topics">Click here to start practicing</a><p class="study-link">Study tools: <a href="#polyatomic">Polyatomic ion flashcards</a> · <a href="#element-symbols">Element symbol flashcards</a></p></div></div>
       <div class="wrap two"><section><h2>Common lab tools</h2><ul class="labs">${tools}</ul></section><section><h2>Chemistry in the news</h2><ul class="news">${news}</ul><p class="when">Updated by hand, December 22, 2026.</p></section></div>`;
   }
+  let fcNav = null;
+  addEventListener('keydown', e => {
+    if (!fcNav || e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    fcNav(e);
+  });
   function go(e) {
     const h = location.hash.slice(1); if (h === 'main') return;
+    fcNav = null;
     let m, title = '';
     if ((m = h.match(/^practice-(.+)/)) && topics.some(t => t.id === m[1])) { practice(m[1]); title = topics.find(t => t.id === m[1]).name; }
     else if ((m = h.match(/^mix-(.+)/)) && (UNITS.some(u => u.id === m[1]) || /^ch-\d+$/.test(m[1]))) { practice(m[1], true); title = 'Mixed practice'; }
@@ -265,7 +278,7 @@
     else if (h === 'topics') home();
     else welcome();
     document.title = (title ? title + ' | ' : '') + SETTINGS.siteName;
-    document.querySelectorAll('nav a').forEach(a => { const on = a.hash === '#' + h || a.hash === '#topics' && !/^(assignments|study-guides|reference|parents|home)$/.test(h); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+    document.querySelectorAll('nav a').forEach(a => { const on = a.hash === '#' + h || (a.hash === '#topics' && !/^(assignments|study-guides|reference|parents|home|polyatomic|element-symbols)/.test(h) || a.hash === '#polyatomic' && /^(polyatomic|element-symbols)/.test(h)); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
     if (e) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
   }
   $('#skip').onclick = e => { e.preventDefault(); main.focus(); };
