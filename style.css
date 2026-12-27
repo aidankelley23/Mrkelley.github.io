@@ -199,3 +199,9 @@ footer .atoms{width:100%;color:#f6e6e9;opacity:.8}
 .welcome .wbox h1{font-size:clamp(28px,4vw,40px)}
 .welcome .wbox p{margin:0 0 6px}
 .welcome .wbox .btn{margin-top:26px}
+
+/* chapter tiles with pictures */
+.unit summary{background:linear-gradient(90deg,#fff 0%,#fbe6ec 100%);border-left:6px solid var(--maroon);gap:18px}
+.unit summary .art{width:72px;height:72px;flex:none;display:block}
+.unit summary .art svg{width:72px;height:72px;display:block}
+.unit summary .tt{flex:1;display:flex;flex-direction:column;gap:2px}
