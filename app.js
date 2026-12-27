@@ -223,7 +223,7 @@
     let deck = d.cards.slice(), i = 0, flip = false, rev = false;
     const draw = () => {
       const [f, b] = rev ? [deck[i][1], deck[i][0]] : deck[i];
-      main.innerHTML = `<div class="wrap page">${fcChrome(d, false)}<p>${d.intro}</p><p class="keyhint">Keyboard: ← and → move between cards, ↑ flips the card.</p>
+      main.innerHTML = `<div class="wrap page">${fcChrome(d, false)}
         <button class="flash${flip ? ' back' : ''}" id="flash" aria-label="Flip card"><span>${flip ? b : f}</span></button>
         <div class="fnav"><button id="fprev" class="btn2">← Previous</button><span>${i + 1} of ${deck.length}</span><button id="fnext" class="btn2">Next →</button></div>
         <p class="fshuf">${d.reversible ? `<button id="frev" class="link">${rev ? 'Show the name first' : 'Show the symbol first'}</button> · ` : ''}<button id="fshuf" class="link">Shuffle the cards</button></p></div>`;
@@ -246,7 +246,7 @@
     let deck = d.cards.slice(), i = 0, seq = 0;
     const draw = () => {
       const pair = deck[i], prompt = pair[d.promptIdx], answer = pair[1 - d.promptIdx];
-      main.innerHTML = `<div class="wrap page">${fcChrome(d, true)}<p>${d.typeIntro}</p>
+      main.innerHTML = `<div class="wrap page">${fcChrome(d, true)}
         <div class="flash prompt"><span>${prompt}</span></div>
         <form id="tform" class="tform"><label for="tans">Type the ${d.typeLabel}</label><div class="trow"><input id="tans" class="tinput" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn2" type="submit">Check</button></div></form>
         <p id="tmsg" class="tmsg" aria-live="polite"></p>

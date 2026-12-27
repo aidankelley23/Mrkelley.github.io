@@ -181,3 +181,9 @@ footer .atoms{width:100%;color:#f6e6e9;opacity:.8}
 .tmsg{text-align:center;min-height:1.8em;font-size:18px;margin:14px 0}
 .good{color:var(--good)}.bad{color:var(--bad)}
 .keyhint{font-size:15px;color:var(--soft);text-align:center;margin:0 0 6px}
+
+/* practice tiles: one per row, taller */
+@media (min-width:1100px){.table{grid-template-columns:minmax(0,1fr)}}
+.unit{margin-bottom:16px}
+.unit summary{min-height:96px;padding-block:28px;font-size:21px;display:flex;align-items:center;justify-content:space-between}
+.unit .topics li a{padding-block:14px}
